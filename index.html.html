@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CleanCanada — Professional Cleaning You Can Trust</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#2b6cb0;
+    --blue-deep:#1a3a5c;
+    --green:#5fa88a;
+    --green-soft:#e6f2ec;
+    --cream:#faf8f4;
+    --sand:#f0ece4;
+    --ink:#1f2a33;
+    --muted:#6b7a87;
+    --white:#ffffff;
+    --shadow-soft:0 10px 40px rgba(26,58,92,.08);
+    --shadow-lift:0 20px 50px rgba(26,58,92,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{text-decoration:none;color:inherit;}
+  button{font-family:inherit;cursor:pointer;border:none;}
+
+  h1,h2,h3,.logo{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.02em;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(250,248,244,.85);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(26,58,92,.06);
+    transition:box-shadow .3s,background .3s;
+  }
+  header.scrolled{
+    background:rgba(250,248,244,.96);
+    box-shadow:0 4px 24px rgba(26,58,92,.06);
+  }
+  .nav{
+    max-width:1200px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;
+  }
+  .logo{
+    display:flex;align-items:center;gap:10px;
+    font-size:1.4rem;font-weight:700;
+    color:var(--blue-deep);
+  }
+  .logo-mark{
+    width:36px;height:36px;border-radius:50%;
+    background:linear-gradient(135deg,var(--blue),var(--green));
+    display:grid;place-items:center;color:#fff;
+    font-family:'Fraunces',serif;font-size:.95rem;font-weight:700;
+  }
+  .logo span{color:var(--green);font-style:italic;}
+  .nav-links{display:flex;align-items:center;gap:36px;list-style:none;}
+  .nav-links a{
+    font-size:.92rem;font-weight:500;color:var(--muted);
+    position:relative;transition:color .2s;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:-6px;
+    width:0;height:1.5px;background:var(--green);
+    transition:width .3s;
+  }
+  .nav-links a:hover{color:var(--blue-deep);}
+  .nav-links a:hover::after{width:100%;}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 28px;border-radius:999px;
+    font-weight:600;font-size:.9rem;
+    transition:transform .25s,box-shadow .25s,background .25s,color .25s;
+  }
+  .btn-primary{
+    background:var(--blue-deep);color:#fff;
+    box-shadow:0 6px 20px rgba(26,58,92,.25);
+  }
+  .btn-primary:hover{
+    background:var(--blue);
+    transform:translateY(-2px);
+    box-shadow:0 12px 28px rgba(26,58,92,.32);
+  }
+  .btn-light{
+    background:#fff;color:var(--blue-deep);
+    border:1.5px solid rgba(26,58,92,.12);
+  }
+  .btn-light:hover{
+    border-color:var(--blue-deep);
+    transform:translateY(-2px);
+  }
+  .btn-ghost{
+    background:rgba(255,255,255,.14);color:#fff;
+    border:1.5px solid rgba(255,255,255,.4);
+    backdrop-filter:blur(6px);
+  }
+  .btn-ghost:hover{
+    background:rgba(255,255,255,.24);
+    border-color:#fff;
+    transform:translateY(-2px);
+  }
+  .btn-nav{padding:10px 22px;font-size:.85rem;}
+  .menu-toggle{display:none;background:none;font-size:1.5rem;color:var(--blue-deep);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex;align-items:center;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:url('https://images.unsplash.com/photo-1519834785169-98be25ec3f84?auto=format&fit=crop&w=2000&q=85') center/cover no-repeat;
+    transform:scale(1.04);
+  }
+  .hero-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(
+      110deg,
+      rgba(26,58,92,.88) 0%,
+      rgba(26,58,92,.62) 45%,
+      rgba(95,168,138,.35) 100%
+    );
+  }
+  .hero-grain{
+    position:absolute;inset:0;
+    opacity:.12;
+    background-image:radial-gradient(circle at 25% 25%,rgba(255,255,255,.6) 0,transparent 45%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;z-index:2;
+    max-width:1200px;margin:0 auto;
+    padding:120px 28px;
+    width:100%;
+  }
+  .hero-content{max-width:640px;}
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:.78rem;font-weight:600;letter-spacing:.18em;
+    text-transform:uppercase;color:#cfe8dd;
+    margin-bottom:26px;
+  }
+  .hero-eyebrow::before{
+    content:'';width:36px;height:1px;background:#cfe8dd;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem,6vw,4.4rem);
+    line-height:1.05;letter-spacing:-.03em;
+    color:#fff;margin-bottom:24px;
+    font-weight:600;
+  }
+  .hero h1 em{
+    font-style:italic;color:#bfe3d2;font-weight:500;
+  }
+  .hero p{
+    font-size:clamp(1rem,1.6vw,1.18rem);
+    color:rgba(255,255,255,.9);
+    max-width:520px;margin-bottom:38px;
+    font-weight:400;
+  }
+  .hero-buttons{display:flex;gap:14px;flex-wrap:wrap;}
+
+  /* ---------- MAPLE LEAF ACCENT ---------- */
+  .maple-divider{
+    display:flex;align-items:center;justify-content:center;gap:16px;
+    padding:0 28px;margin-top:-28px;position:relative;z-index:5;
+  }
+  .maple-divider::before,
+  .maple-divider::after{
+    content:'';height:1px;flex:1;max-width:180px;
+    background:linear-gradient(90deg,transparent,rgba(26,58,92,.15));
+  }
+  .maple-divider::after{
+    background:linear-gradient(90deg,rgba(26,58,92,.15),transparent);
+  }
+  .maple-divider span{
+    font-size:1.4rem;color:#c94a3a;opacity:.85;
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:110px 28px;}
+  .container{max-width:1200px;margin:0 auto;}
+  .section-head{text-align:center;max-width:660px;margin:0 auto 64px;}
+  .section-eyebrow{
+    display:inline-block;
+    font-size:.75rem;font-weight:600;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--green);
+    margin-bottom:18px;
+  }
+  .section-head h2{
+    font-size:clamp(2rem,4vw,3rem);
+    line-height:1.12;color:var(--blue-deep);
+    margin-bottom:16px;font-weight:600;
+  }
+  .section-head h2 em{
+    font-style:italic;color:var(--green);font-weight:500;
+  }
+  .section-head p{
+    color:var(--muted);font-size:1.05rem;
+    line-height:1.7;
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--cream);}
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:28px;
+  }
+  .service-card{
+    background:#fff;
+    border-radius:24px;
+    padding:36px 32px;
+    border:1px solid rgba(26,58,92,.05);
+    transition:transform .35s,box-shadow .35s,border-color .35s;
+    position:relative;overflow:hidden;
+  }
+  .service-card::before{
+    content:'';position:absolute;top:0;left:0;
+    width:100%;height:4px;
+    background:linear-gradient(90deg,var(--blue),var(--green));
+    transform:scaleX(0);transform-origin:left;
+    transition:transform .4s;
+  }
+  .service-card:hover{
+    transform:translateY(-8px);
+    box-shadow:var(--shadow-lift);
+    border-color:rgba(95,168,138,.2);
+  }
+  .service-card:hover::before{transform:scaleX(1);}
+  .service-icon{
+    width:60px;height:60px;border-radius:18px;
+    background:var(--green-soft);
+    display:grid;place-items:center;
+    font-size:1.7rem;margin-bottom:22px;
+    transition:transform .35s,background .35s;
+  }
+  .service-card:hover .service-icon{
+    transform:rotate(-6deg) scale(1.08);
+    background:#d6ebe1;
+  }
+  .service-card h3{
+    font-size:1.22rem;font-weight:600;
+    color:var(--blue-deep);margin-bottom:10px;
+  }
+  .service-card p{
+    color:var(--muted);font-size:.94rem;line-height:1.65;
+  }
+
+  /* ---------- CANADA SHOWCASE ---------- */
+  .canada-showcase{
+    background:var(--blue-deep);
+    color:#fff;
+    padding:0;
+    position:relative;overflow:hidden;
+  }
+  .showcase-inner{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    min-height:520px;
+  }
+  .showcase-image{
+    background:url('https://images.unsplash.com/photo-1503614472-8c93d56e92ce?auto=format&fit=crop&w=1400&q=85') center/cover no-repeat;
+    position:relative;
+  }
+  .showcase-image::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent 60%,rgba(26,58,92,.15));
+  }
+  .showcase-content{
+    padding:80px 60px;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .showcase-content .section-eyebrow{color:#bfe3d2;}
+  .showcase-content h2{
+    font-size:clamp(1.8rem,3vw,2.5rem);
+    line-height:1.15;color:#fff;
+    margin-bottom:20px;font-weight:600;
+  }
+  .showcase-content h2 em{
+    font-style:italic;color:#bfe3d2;font-weight:500;
+  }
+  .showcase-content p{
+    color:rgba(255,255,255,.82);
+    font-size:1rem;line-height:1.75;
+    margin-bottom:28px;max-width:440px;
+  }
+  .showcase-stats{
+    display:flex;gap:36px;flex-wrap:wrap;
+    margin-top:8px;
+  }
+  .stat strong{
+    display:block;
+    font-family:'Fraunces',serif;
+    font-size:2rem;font-weight:600;
+    color:#bfe3d2;line-height:1;
+    margin-bottom:6px;
+  }
+  .stat span{
+    font-size:.8rem;color:rgba(255,255,255,.65);
+    letter-spacing:.04em;
+  }
+
+  /* ---------- WHY CHOOSE US ---------- */
+  .why{background:var(--sand);}
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:28px;
+  }
+  .feature{
+    background:#fff;
+    border-radius:24px;
+    padding:38px 30px;
+    text-align:center;
+    box-shadow:var(--shadow-soft);
+    transition:transform .35s,box-shadow .35s;
+    position:relative;
+  }
+  .feature:hover{
+    transform:translateY(-8px);
+    box-shadow:var(--shadow-lift);
+  }
+  .feature-icon{
+    width:68px;height:68px;border-radius:50%;
+    background:linear-gradient(135deg,var(--blue),var(--green));
+    display:grid;place-items:center;
+    font-size:1.7rem;margin:0 auto 22px;
+    color:#fff;
+    box-shadow:0 8px 20px rgba(43,108,176,.22);
+    transition:transform .35s;
+  }
+  .feature:hover .feature-icon{transform:scale(1.08);}
+  .feature h3{
+    font-size:1.12rem;font-weight:600;
+    color:var(--blue-deep);margin-bottom:10px;
+  }
+  .feature p{color:var(--muted);font-size:.92rem;line-height:1.65;}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials{background:var(--cream);}
+  .testi-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:28px;
+  }
+  .testi-card{
+    background:#fff;
+    border-radius:24px;
+    padding:38px 34px;
+    border:1px solid rgba(26,58,92,.05);
+    transition:transform .35s,box-shadow .35s;
+    position:relative;
+  }
+  .testi-card::before{
+    content:'"';
+    position:absolute;top:14px;right:28px;
+    font-family:'Fraunces',serif;
+    font-size:5rem;color:var(--green-soft);
+    line-height:1;font-weight:700;
+    pointer-events:none;
+  }
+  .testi-card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--shadow-lift);
+  }
+  .stars{
+    color:#e0a43b;font-size:1rem;
+    letter-spacing:3px;margin-bottom:16px;
+  }
+  .testi-card p{
+    color:var(--ink);font-size:.96rem;
+    line-height:1.75;margin-bottom:24px;
+    position:relative;z-index:1;
+  }
+  .testi-author{display:flex;align-items:center;gap:14px;}
+  .avatar{
+    width:48px;height:48px;border-radius:50%;
+    background:linear-gradient(135deg,var(--blue),var(--green));
+    display:grid;place-items:center;color:#fff;
+    font-weight:600;font-size:.95rem;
+    font-family:'Inter',sans-serif;
+    flex-shrink:0;
+  }
+  .testi-author strong{display:block;font-size:.93rem;color:var(--blue-deep);}
+  .testi-author span{color:var(--muted);font-size:.82rem;}
+
+  /* ---------- CTA BANNER ---------- */
+  .cta-banner{
+    position:relative;
+    color:#fff;text-align:center;
+    padding:110px 28px;
+    overflow:hidden;
+  }
+  .cta-banner-bg{
+    position:absolute;inset:0;
+    background:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
+  }
+  .cta-banner-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(135deg,rgba(26,58,92,.9),rgba(43,108,176,.78),rgba(95,168,138,.72));
+  }
+  .cta-banner .container{position:relative;z-index:2;}
+  .cta-banner h2{
+    font-size:clamp(2rem,4.5vw,3.2rem);
+    font-weight:600;line-height:1.1;
+    margin-bottom:18px;
+  }
+  .cta-banner h2 em{font-style:italic;color:#bfe3d2;}
+  .cta-banner p{
+    font-size:1.05rem;color:rgba(255,255,255,.88);
+    max-width:540px;margin:0 auto 34px;
+  }
+  .cta-banner .btn-light{
+    background:#fff;color:var(--blue-deep);
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+  }
+  .cta-banner .btn-light:hover{
+    background:var(--green-soft);
+    transform:translateY(-3px);
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--cream);}
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1.4fr;
+    gap:56px;
+    align-items:start;
+  }
+  .contact-info h3{
+    font-size:1.5rem;font-weight:600;
+    color:var(--blue-deep);margin-bottom:14px;
+  }
+  .contact-info > p{
+    color:var(--muted);margin-bottom:32px;
+    font-size:.96rem;line-height:1.7;
+  }
+  .contact-item{
+    display:flex;align-items:center;gap:16px;
+    margin-bottom:22px;
+    padding:14px;border-radius:16px;
+    transition:background .25s;
+  }
+  .contact-item:hover{background:#fff;}
+  .contact-item .icon{
+    width:48px;height:48px;border-radius:14px;
+    background:#fff;box-shadow:var(--shadow-soft);
+    display:grid;place-items:center;font-size:1.2rem;
+    flex-shrink:0;
+  }
+  .contact-item strong{
+    display:block;font-size:.86rem;color:var(--blue-deep);
+    font-weight:600;margin-bottom:2px;
+  }
+  .contact-item span{color:var(--muted);font-size:.9rem;}
+
+  .contact-form{
+    background:#fff;border-radius:28px;
+    padding:44px;box-shadow:var(--shadow-soft);
+    border:1px solid rgba(26,58,92,.05);
+  }
+  .form-group{margin-bottom:22px;}
+  .form-group label{
+    display:block;font-size:.82rem;font-weight:600;
+    margin-bottom:8px;color:var(--blue-deep);
+    letter-spacing:.02em;
+  }
+  .form-group input,
+  .form-group textarea{
+    width:100%;padding:15px 18px;
+    border:1.5px solid #e6e2d8;border-radius:14px;
+    font-family:inherit;font-size:.95rem;color:var(--ink);
+    background:var(--cream);
+    transition:border-color .25s,box-shadow .25s,background .25s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus{
+    outline:none;border-color:var(--green);
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(95,168,138,.12);
+  }
+  .form-group textarea{resize:vertical;min-height:130px;}
+  .contact-form .btn{width:100%;padding:16px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--blue-deep);color:#c5d3e0;
+    padding:72px 28px 32px;
+  }
+  .footer-grid{
+    max-width:1200px;margin:0 auto;
+    display:grid;
+    grid-template-columns:1.6fr 1fr 1fr;
+    gap:48px;
+    padding-bottom:48px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .footer-brand .logo{color:#fff;margin-bottom:18px;}
+  .footer-brand .logo span{color:#bfe3d2;}
+  .footer-brand p{
+    font-size:.9rem;color:#93a5b8;
+    max-width:320px;line-height:1.75;
+  }
+  .footer-col h4{
+    color:#fff;font-size:.92rem;font-weight:600;
+    margin-bottom:18px;letter-spacing:.02em;
+  }
+  .footer-col ul{list-style:none;}
+  .footer-col li{margin-bottom:12px;}
+  .footer-col a{
+    font-size:.9rem;color:#93a5b8;
+    transition:color .2s;
+  }
+  .footer-col a:hover{color:#bfe3d2;}
+  .socials{display:flex;gap:10px;margin-top:24px;}
+  .socials a{
+    width:40px;height:40px;border-radius:50%;
+    background:rgba(255,255,255,.08);
+    display:grid;place-items:center;
+    font-size:.9rem;color:#c5d3e0;
+    transition:background .25s,transform .25s,color .25s;
+  }
+  .socials a:hover{
+    background:var(--green);color:#fff;
+    transform:translateY(-3px);
+  }
+  .footer-bottom{
+    max-width:1200px;margin:0 auto;
+    padding-top:28px;
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:12px;
+    font-size:.82rem;color:#7f92a5;
+  }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{
+    opacity:0;transform:translateY(32px);
+    transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:960px){
+    .showcase-inner{grid-template-columns:1fr;}
+    .showcase-image{min-height:340px;}
+    .showcase-content{padding:56px 32px;}
+    .contact-grid{grid-template-columns:1fr;gap:40px;}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:36px;}
+    .footer-brand{grid-column:1 / -1;}
+  }
+  @media (max-width:760px){
+    .nav-links{
+      position:absolute;top:100%;left:0;right:0;
+      background:var(--cream);flex-direction:column;
+      padding:20px 28px 28px;gap:4px;
+      border-bottom:1px solid rgba(26,58,92,.08);
+      box-shadow:0 16px 32px rgba(26,58,92,.1);
+      transform:translateY(-12px);opacity:0;pointer-events:none;
+      transition:opacity .25s,transform .25s;
+    }
+    .nav-links.open{transform:translateY(0);opacity:1;pointer-events:auto;}
+    .nav-links li{width:100%;}
+    .nav-links a{
+      display:block;padding:12px 0;
+      border-bottom:1px solid rgba(26,58,92,.05);
+    }
+    .nav-links .btn-nav{margin-top:14px;width:100%;}
+    .menu-toggle{display:block;}
+    section{padding:80px 22px;}
+    .hero{min-height:82vh;}
+    .hero-inner{padding:100px 22px;}
+    .showcase-content{padding:48px 22px;}
+    .contact-form{padding:30px;}
+    .footer-grid{grid-template-columns:1fr;}
+    .showcase-stats{gap:28px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header id="header">
+  <nav class="nav">
+    <a href="#home" class="logo">
+      <span class="logo-mark">CC</span>
+      Clean<span>Canada</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="btn btn-primary btn-nav">Get a Quote</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Proudly Canadian · Since 2015</div>
+      <h1>Cleaning that feels<br><em>naturally fresh.</em></h1>
+      <p>From coast to coast, CleanCanada brings calm, care, and a spotless shine to homes and offices across the country.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn btn-light">Get a Quote</a>
+        <a href="#services" class="btn btn-ghost">Our Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MAPLE DIVIDER ========== -->
+<div class="maple-divider"><span>🍁</span></div>
+
+<!-- ========== SERVICES ========== -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">What We Do</span>
+      <h2>Services made for <em>every space.</em></h2>
+      <p>Thoughtful cleaning, tailored to the way you live and work.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🏠</div>
+        <h3>Home Cleaning</h3>
+        <p>Regular or one-time cleaning that keeps your living space fresh, calm, and comfortable.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🏢</div>
+        <h3>Office Cleaning</h3>
+        <p>Professional workspace care that boosts productivity and impresses every visitor.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">✨</div>
+        <h3>Deep Cleaning</h3>
+        <p>A thorough top-to-bottom refresh for those hard-to-reach spots and built-up grime.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📦</div>
+        <h3>Move-Out Cleaning</h3>
+        <p>Leave your old place spotless and get your deposit back with total confidence.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🪟</div>
+        <h3>Window Cleaning</h3>
+        <p>Crystal-clear windows that let natural light pour into every room.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🧽</div>
+        <h3>Carpet Cleaning</h3>
+        <p>Deep extraction that lifts stains, allergens, and odors from your carpets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CANADA SHOWCASE ========== -->
+<section class="canada-showcase">
+  <div class="showcase-inner">
+    <div class="showcase-image"></div>
+    <div class="showcase-content reveal">
+      <span class="section-eyebrow">Coast to Coast</span>
+      <h2>Beautiful spaces,<br><em>from sea to sea.</em></h2>
+      <p>Inspired by Canada's natural beauty, we bring the same care and freshness into every home we touch — using eco-friendly products that are gentle on your family and the planet.</p>
+      <div class="showcase-stats">
+        <div class="stat">
+          <strong>2,000+</strong>
+          <span>Homes Cleaned</span>
+        </div>
+        <div class="stat">
+          <strong>98%</strong>
+          <span>Client Satisfaction</span>
+        </div>
+        <div class="stat">
+          <strong>10+</strong>
+          <span>Cities Served</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== WHY CHOOSE US ========== -->
+<section class="why" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Why CleanCanada</span>
+      <h2>Cleaning done <em>right, every time.</em></h2>
+      <p>We go the extra mile so you don't have to.</p>
+    </div>
+    <div class="why-grid">
+      <div class="feature reveal">
+        <div class="feature-icon">🛡️</div>
+        <h3>Vetted Professionals</h3>
+        <p>Every cleaner is background-checked, trained, and insured for your peace of mind.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">🌿</div>
+        <h3>Eco-Friendly Products</h3>
+        <p>Safe for your family, pets, and the planet — no harsh chemicals, ever.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">🗓️</div>
+        <h3>Flexible Scheduling</h3>
+        <p>Book when it works for you — weekdays, weekends, or recurring plans.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-icon">✅</div>
+        <h3>Satisfaction Guarantee</h3>
+        <p>Not happy? We'll re-clean for free. Your satisfaction is our standard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Happy Customers</span>
+      <h2>Loved from <em>coast to coast.</em></h2>
+      <p>Real reviews from real clients across Canada.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>CleanCanada transformed my apartment. The team was punctual, thorough, and used products that didn't bother my allergies. Highly recommend!</p>
+        <div class="testi-author">
+          <div class="avatar">SM</div>
+          <div>
+            <strong>Sarah M.</strong>
+            <span>Toronto, ON</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>We use CleanCanada for our office and the difference is night and day. Professional, reliable, and always on schedule.</p>
+        <div class="testi-author">
+          <div class="avatar">JD</div>
+          <div>
+            <strong>James D.</strong>
+            <span>Vancouver, BC</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>Booked a move-out clean and got my full deposit back. The place looked better than when I moved in. Worth every penny.</p>
+        <div class="testi-author">
+          <div class="avatar">AL</div>
+          <div>
+            <strong>Amanda L.</strong>
+            <span>Calgary, AB</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA BANNER ========== -->
+<section class="cta-banner">
+  <div class="cta-banner-bg"></div>
+  <div class="cta-banner-overlay"></div>
+  <div class="container">
+    <h2>Ready for a <em>spotless space?</em></h2>
+    <p>Get a free, no-obligation quote today and see why thousands of Canadians trust CleanCanada.</p>
+    <a href="#contact" class="btn btn-light">Book Now</a>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Get in Touch</span>
+      <h2>Request your <em>free quote.</em></h2>
+      <p>Tell us about your space and we'll get back to you within 24 hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <h3>Contact Details</h3>
+        <p>Prefer to talk? Reach out and our friendly team will help you find the perfect cleaning plan.</p>
+        <div class="contact-item">
+          <div class="icon">📞</div>
+          <div>
+            <strong>Phone</strong>
+            <span>(555) 123-4567</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">✉️</div>
+          <div>
+            <strong>Email</strong>
+            <span>hello@cleancanada.com</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">📍</div>
+          <div>
+            <strong>Service Area</strong>
+            <span>Serving major cities across Canada</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">🕒</div>
+          <div>
+            <strong>Hours</strong>
+            <span>Mon–Sat, 8:00 AM – 7:00 PM</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell us about your cleaning needs..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="logo">
+        <span class="logo-mark">CC</span>
+        Clean<span>Canada</span>
+      </a>
+      <p>Professional, eco-friendly cleaning services for homes and businesses across Canada. Sparkling spaces, happier days.</p>
+      <div class="socials">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Instagram">◎</a>
+        <a href="#" aria-label="Twitter">𝕏</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Home Cleaning</a></li>
+        <li><a href="#services">Office Cleaning</a></li>
+        <li><a href="#services">Deep Cleaning</a></li>
+        <li><a href="#services">Move-Out Cleaning</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 CleanCanada. All rights reserved.</span>
+    <span>Privacy Policy · Terms of Service</span>
+  </div>
+</footer>
+
+<script>
+  // Sticky header
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Contact form demo
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    const original = btn.textContent;
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = '#5fa88a';
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.style.background = '';
+      form.reset();
+    }, 2200);
+  });
+</script>
+</body>
+</html>
